@@ -1,4 +1,4 @@
-package shcool.sorokin.reservation;
+package shcool.sorokin.reservation.reservations;
 
 import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.NotNull;

@@ -1,4 +1,4 @@
-package shcool.sorokin.reservation;
+package shcool.sorokin.reservation.reservations;
 
 import jakarta.validation.Valid;
 import org.slf4j.*;
@@ -7,7 +7,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.NoSuchElementException;
 
 @RestController
 @RequestMapping("/reservation")
@@ -33,10 +32,21 @@ public class ReservationController {
 
     @GetMapping
     public ResponseEntity<List<Reservation>> getAllReservations(
+            @RequestParam(name = "roomId", required = false) Long roomId,
+            @RequestParam(name = "userId", required = false) Long userId,
+            @RequestParam(name = "pageSize", required = false) Integer pageSize,
+            @RequestParam(name = "pageNumber", required = false) Integer pageNumber
     ) {
         log.info("Called getAllReservations");
+        var filter = new ReservationSearchFilter(
+                roomId,
+                userId,
+                pageSize,
+                pageNumber
+        );
         return ResponseEntity
-                .ok(reservationService.findAllReservations());
+                .status(HttpStatus.OK)
+                .body(reservationService.searchAllByFilter(filter));
     }
 
     @PostMapping

@@ -1,4 +1,4 @@
-package shcool.sorokin.reservation;
+package shcool.sorokin.reservation.reservations;
 
 public enum ReservationStatus {
 
